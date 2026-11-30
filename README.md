@@ -2,9 +2,9 @@
 
 Formulario web que el cliente rellena **antes de la primera reunión**. Al terminar ve un diagnóstico con semáforos y puede enviarte un resumen por WhatsApp. No pide ningún dato identificativo y no envía nada a ningún servidor.
 
-- **Enlace para clientes:** <https://nicoladrian10-blip.github.io/preanalisis/>
-- **Demostración con datos ficticios:** [`?demo=completo`](https://nicoladrian10-blip.github.io/preanalisis/?demo=completo) · [`?demo=expres`](https://nicoladrian10-blip.github.io/preanalisis/?demo=expres)
-- **Versión actual: v2** (cifras exactas: edad, edad de pareja e hijos, ahorro por producto en €, valor de inmuebles en € y plazos en años). La v1 (por tramos) queda archivada en [`/v1/`](https://nicoladrian10-blip.github.io/preanalisis/v1/) y no se mantiene. `/prueba-v2/` redirige al enlace principal.
+- **Enlace para clientes:** <https://preanalisis.github.io/>
+- **Demostración con datos ficticios:** [`?demo=completo`](https://preanalisis.github.io/?demo=completo) · [`?demo=expres`](https://preanalisis.github.io/?demo=expres)
+- **Versión actual: v2** (cifras exactas: edad, edad de pareja e hijos, ahorro por producto en €, valor de inmuebles en € y plazos en años). La v1 (por tramos) queda archivada en [`/v1/`](https://preanalisis.github.io/v1/) y no se mantiene. `/prueba-v2/` redirige al enlace principal.
 
 Todo está en un único fichero, [`index.html`](index.html): HTML, CSS y JavaScript sin librerías ni compilación. Se edita con cualquier editor de texto.
 
@@ -28,7 +28,7 @@ Mientras `telefono` esté vacío, el botón abre WhatsApp y el cliente elige a q
 No hace falta copiar el fichero. Basta con añadir parámetros al enlace:
 
 ```
-https://nicoladrian10-blip.github.io/preanalisis/?asesor=34611222333&nombreAsesor=Ana
+https://preanalisis.github.io/?asesor=34611222333&nombreAsesor=Ana
 ```
 
 | Parámetro | Qué hace | Formato |
@@ -40,11 +40,11 @@ Si `asesor` no es válido, se usa tu número de `CONFIG` (o, si está vacío, Wh
 
 ## 2 bis. Consultores con su propio logo y enlace
 
-Cada consultor tiene su página, por ejemplo `https://nicoladrian10-blip.github.io/preanalisis/ana-ruiz/`, con su logo, su color, su número y su propia vista previa en WhatsApp. Todas salen de tu `index.html`, así que cualquier mejora les llega a todos. Ejemplo: [`/ejemplo/`](https://nicoladrian10-blip.github.io/preanalisis/ejemplo/).
+Cada consultor tiene su página, por ejemplo `https://preanalisis.github.io/ana-ruiz/`, con su logo, su color, su número y su propia vista previa en WhatsApp. Todas salen de tu `index.html`, así que cualquier mejora les llega a todos. Ejemplo: [`/ejemplo/`](https://preanalisis.github.io/ejemplo/).
 
-1. **El consultor** abre el configurador <https://nicoladrian10-blip.github.io/preanalisis/configurador/>, rellena sus datos, sube su logo, revisa la vista previa y pulsa «Descargar mi archivo». Te envía el archivo `ana-ruiz.json`.
+1. **El consultor** abre el configurador <https://preanalisis.github.io/configurador/>, rellena sus datos, sube su logo, revisa la vista previa y pulsa «Descargar mi archivo». Te envía el archivo `ana-ruiz.json`.
 2. **Tú** lo subes a la carpeta [`consultores/`](consultores/) del repositorio. Desde la web de GitHub: abre la carpeta `consultores` → *Add file* → *Upload files* → arrastra el `.json` → *Commit changes*.
-3. GitHub genera su página en uno o dos minutos (pestaña *Actions*, «Páginas de consultores»). Su enlace es `…/preanalisis/<nombre-del-archivo>/`.
+3. GitHub genera su página en uno o dos minutos (pestaña *Actions*, «Páginas de consultores»). Su enlace es `https://preanalisis.github.io/<nombre-del-archivo>/`.
 
 - **Cambiar algo de un consultor:** en el configurador, «¿Quieres cambiar algo…? Ábrelo aquí» con su `.json`, cambia lo que sea, descarga y vuelve a subirlo (sustituye al anterior).
 - **Dar de baja:** borra su `.json` de `consultores/`. La página desaparece sola.
@@ -78,7 +78,7 @@ Las preguntas están en el bloque `<script id="logica">`, sección «Preguntas p
 
 ## 5. Publicar cambios
 
-La web está en GitHub Pages (repositorio `nicoladrian10-blip/preanalisis`, rama `main`). Tras editar:
+La web está en GitHub Pages (repositorio `preanalisis/preanalisis.github.io`, rama `main`). Tras editar:
 
 ```bash
 git add -A
@@ -86,7 +86,7 @@ git commit -m "Describe el cambio"
 git push
 ```
 
-En 1 o 2 minutos la web se actualiza. WhatsApp guarda en caché la vista previa del enlace: si cambias la imagen o el título, comparte el enlace con un parámetro nuevo (`…/preanalisis/?v=2`) para forzar que se regenere.
+En 1 o 2 minutos la web se actualiza. WhatsApp guarda en caché la vista previa del enlace: si cambias la imagen o el título, comparte el enlace con un parámetro nuevo (`https://preanalisis.github.io/?v=2`) para forzar que se regenere.
 
 ## 6. Tests y revisión
 

@@ -33,8 +33,8 @@ describe('Personalización por consultor', () => {
     assert.match(ctx.CONFIG.textos.pie, /^Ana Ruiz Núñez · Consultora financiera · /);
   });
   it('vista previa al compartir apunta a su carpeta', () => {
-    assert.match(html, /<meta property="og:url" content="https:\/\/nicoladrian10-blip\.github\.io\/preanalisis\/ana-ruiz\/">/);
-    assert.match(html, /<meta property="og:image" content="https:\/\/nicoladrian10-blip\.github\.io\/preanalisis\/ana-ruiz\/og-image\.png">/);
+    assert.match(html, /<meta property="og:url" content="https:\/\/preanalisis\.github\.io\/ana-ruiz\/">/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/preanalisis\.github\.io\/ana-ruiz\/og-image\.png">/);
     assert.match(html, /<title>Pre-análisis financiero · Ana Ruiz Núñez<\/title>/);
     assert.match(html, /og:site_name" content="Ana Ruiz Núñez · Consultora financiera"/);
   });

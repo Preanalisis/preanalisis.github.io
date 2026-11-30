@@ -65,4 +65,10 @@ Pediste que cada consultor pudiera usar el formulario con su logo y su número. 
 - **Si `index.html` cambia de estructura**, el generador exige que cada punto a personalizar aparezca exactamente donde se espera; si no, falla en lugar de publicar una página a medio personalizar.
 - **Enlaces reservados:** `assets`, `docs`, `tests`, `tools`, `v1`, `configurador`, `consultores`, etc.
 - **Página `/ejemplo/`** (Ana Ejemplo, logo ficticio) para enseñarlo; envía a tu número. Se quita borrando `consultores/ejemplo.json`.
-- **URL:** todas cuelgan de `nicoladrian10-blip.github.io/preanalisis/`. Si se quiere un nombre neutro, se puede pasar el repositorio a una organización gratuita o usar un dominio propio sin cambiar nada más.
+- **URL:** al principio colgaban de `nicoladrian10-blip.github.io/preanalisis/`; ver la entrada siguiente.
+
+## Dirección neutra: preanalisis.github.io (30/11/2026)
+- Pediste que el enlace no llevara `nicoladrian10-blip`. `na` ya estaba cogido en GitHub; elegiste **`https://preanalisis.github.io/`** entre los nombres libres.
+- Se ha creado la organización gratuita `preanalisis` (de tu cuenta) con el repositorio `preanalisis.github.io`, que GitHub publica en la raíz del dominio. Los consultores quedan en `https://preanalisis.github.io/<enlace>/`.
+- **El enlace antiguo sigue funcionando:** el repositorio `nicoladrian10-blip/preanalisis` solo contiene redirecciones a la misma ruta de la dirección nueva, conservando `?asesor=…` y demás parámetros.
+- Sin dominio propio (de pago) para que siga costando 0 €.

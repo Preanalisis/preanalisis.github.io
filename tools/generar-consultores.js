@@ -2,7 +2,7 @@
 // que crea el configurador (consultores/<enlace>.json).
 //
 //   consultores/ana-ruiz.json   →   ana-ruiz/index.html  +  ana-ruiz/og-image.png
-//                                    https://…/preanalisis/ana-ruiz/
+//                                    https://preanalisis.github.io/ana-ruiz/
 //
 // Uso: node tools/generar-consultores.js
 // Se ejecuta solo en GitHub (Actions) cada vez que cambia index.html o se sube un paquete, así
