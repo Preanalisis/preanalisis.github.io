@@ -53,3 +53,16 @@ Registro de lo que decidí sin preguntarte, para que puedas revisarlo o cambiarl
 - **Publicación:** GitHub Pages en tu cuenta `nicoladrian10-blip` (había credenciales guardadas), repositorio público `preanalisis` (Pages gratis lo exige). Los commits usan tu dirección *noreply* de GitHub para no publicar tu email.
 - **Tests con `node:test`**, sin dependencias. Cargan el código directamente de `index.html` para probar exactamente lo publicado.
 - **Sin escalas de compilación:** las herramientas de `tools/` son opcionales (logo, servidor local, revisión visual).
+
+## Enlaces de otros consultores con su logo (30/11/2026)
+Pediste que cada consultor pudiera usar el formulario con su logo y su número. Elegiste la opción «enlace propio» (centralizada) frente a «archivo propio» (cada uno lo aloja).
+- **Por qué no un .exe:** solo funcionaría en Windows, el antivirus y SmartScreen avisan de los programas sin firmar, no sirve en Mac ni en el móvil, y el consultor seguiría necesitando un enlace público para sus clientes.
+- **Configurador** en `/configurador/`: el consultor pone nombre, cómo le llaman, cargo (Consultor/Consultora financiero/a u otro), WhatsApp y logo. En su navegador se quita el fondo blanco del logo, se recorta, se proponen los colores del logo y se generan iconos e imagen para compartir. Ve su formulario real en una vista previa y descarga **un único archivo** `<enlace>.json`. No se sube nada.
+- **Color legible:** si el color elegido es claro, se oscurece lo justo para un contraste 4,5:1 con el texto blanco de los botones (WCAG AA), y se avisa.
+- **Icono:** el logo si es más o menos cuadrado; si es alargado, sus iniciales sobre su color (un logo alargado en 32 px no se distingue). Se puede cambiar.
+- **Una sola plantilla:** `tools/generar-consultores.js` crea `<enlace>/index.html` + `og-image.png` a partir de **tu `index.html`** y del archivo del consultor. Son copias completas e independientes, con la misma política de privacidad (`connect-src 'none'`), su propia vista previa en WhatsApp (los rastreadores no ejecutan JavaScript, por eso cada página lleva sus etiquetas fijas) y su propia clave de guardado.
+- **Automático en GitHub:** una GitHub Action regenera todas las páginas cada vez que cambia `index.html` o se sube/borra un archivo en `consultores/`. Para dar de alta a alguien basta con subir su `.json` a esa carpeta desde la web de GitHub. Si un archivo es inválido, la Action falla y no borra nada.
+- **Si `index.html` cambia de estructura**, el generador exige que cada punto a personalizar aparezca exactamente donde se espera; si no, falla en lugar de publicar una página a medio personalizar.
+- **Enlaces reservados:** `assets`, `docs`, `tests`, `tools`, `v1`, `configurador`, `consultores`, etc.
+- **Página `/ejemplo/`** (Ana Ejemplo, logo ficticio) para enseñarlo; envía a tu número. Se quita borrando `consultores/ejemplo.json`.
+- **URL:** todas cuelgan de `nicoladrian10-blip.github.io/preanalisis/`. Si se quiere un nombre neutro, se puede pasar el repositorio a una organización gratuita o usar un dominio propio sin cambiar nada más.

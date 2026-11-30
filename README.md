@@ -36,7 +36,21 @@ https://nicoladrian10-blip.github.io/preanalisis/?asesor=34611222333&nombreAseso
 | `asesor` | Número al que se envía el resumen | Con prefijo de país. Se aceptan `34611222333`, `+34611222333`, `0034611222333` y también `611222333` (se añade el 34). Entre 10 y 15 dígitos. |
 | `nombreAsesor` | Nombre que ve el cliente («Envíaselo a Ana») | Solo letras y espacios, máx. 40 caracteres. Los espacios se escriben `%20`: `nombreAsesor=Ana%20Ruiz`. |
 
-Si `asesor` no es válido, se usa tu número de `CONFIG` (o, si está vacío, WhatsApp pide elegir el contacto). El logo sigue siendo el tuyo. Si otro asesor quiere su propio logo, se duplica el repositorio (sección 4).
+Si `asesor` no es válido, se usa tu número de `CONFIG` (o, si está vacío, WhatsApp pide elegir el contacto). El logo sigue siendo el tuyo. Para que un consultor tenga **su logo y su color**, usa la sección 2 bis.
+
+## 2 bis. Consultores con su propio logo y enlace
+
+Cada consultor tiene su página, por ejemplo `https://nicoladrian10-blip.github.io/preanalisis/ana-ruiz/`, con su logo, su color, su número y su propia vista previa en WhatsApp. Todas salen de tu `index.html`, así que cualquier mejora les llega a todos. Ejemplo: [`/ejemplo/`](https://nicoladrian10-blip.github.io/preanalisis/ejemplo/).
+
+1. **El consultor** abre el configurador <https://nicoladrian10-blip.github.io/preanalisis/configurador/>, rellena sus datos, sube su logo, revisa la vista previa y pulsa «Descargar mi archivo». Te envía el archivo `ana-ruiz.json`.
+2. **Tú** lo subes a la carpeta [`consultores/`](consultores/) del repositorio. Desde la web de GitHub: abre la carpeta `consultores` → *Add file* → *Upload files* → arrastra el `.json` → *Commit changes*.
+3. GitHub genera su página en uno o dos minutos (pestaña *Actions*, «Páginas de consultores»). Su enlace es `…/preanalisis/<nombre-del-archivo>/`.
+
+- **Cambiar algo de un consultor:** en el configurador, «¿Quieres cambiar algo…? Ábrelo aquí» con su `.json`, cambia lo que sea, descarga y vuelve a subirlo (sustituye al anterior).
+- **Dar de baja:** borra su `.json` de `consultores/`. La página desaparece sola.
+- **En local:** `node tools/generar-consultores.js` hace lo mismo que GitHub.
+- Si la Action falla (archivo no válido, enlace repetido o reservado), lo dice en *Actions* y no toca las páginas existentes.
+- Quien recibe los archivos aparece en el configurador como «Nicol» (`GESTOR` al principio de su `<script>`).
 
 ## 3. Cambiar umbrales, textos o límites
 
@@ -77,10 +91,12 @@ En 1 o 2 minutos la web se actualiza. WhatsApp guarda en caché la vista previa 
 ## 6. Tests y revisión
 
 ```bash
-node --test tests/                # lógica: indicadores, umbrales, texto de WhatsApp, enlace, condicionales
+node --test tests/                # lógica, texto de WhatsApp, enlace, condicionales y personalización por consultor
 node tools/servidor-local.js      # http://localhost:8765/
 node tools/revision-visual.js     # (con el servidor arrancado) recorre el formulario a 375 y 1440 px,
                                   # guarda capturas en docs/capturas/ y lista todas las peticiones de red
+                                  # (para un consultor: node tools/revision-visual.js salida http://localhost:8765/ejemplo/)
+node tools/revision-configurador.js logo.jpg salida   # prueba el configurador con un logo
 ```
 
 ## 7. Privacidad, cómo está garantizada
@@ -98,7 +114,11 @@ Prueba el enlace en **Android**, **iPhone** y **WhatsApp Web**: rellena un Expr�
 ## Estructura
 
 ```
-index.html                 La aplicación completa (CONFIG + lógica + interfaz + logo incrustado)
+index.html                 La aplicación completa (CONFIG + lógica + interfaz + logo incrustado). Plantilla de los consultores
+configurador/              Página donde cada consultor crea su archivo (+ personalizar.js, compartido con el generador)
+consultores/               Archivos .json de los consultores (los subes tú)
+<enlace>/                  Páginas generadas de cada consultor (no se editan a mano)
+.github/workflows/         Regeneración automática de las páginas de consultores
 assets/                    Logo original, logo procesado, iconos y og-image.png (vista previa al compartir)
 tests/logica.test.js       Tests (node --test tests/)
 tools/                     Procesar logo, incrustar recursos, servidor local y revisión visual/red
