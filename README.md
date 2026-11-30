@@ -91,7 +91,7 @@ En 1 o 2 minutos la web se actualiza. WhatsApp guarda en caché la vista previa 
 ## 6. Tests y revisión
 
 ```bash
-node --test tests/                # lógica, texto de WhatsApp, enlace, condicionales y personalización por consultor
+node --test tests/*.test.js       # lógica, texto de WhatsApp, enlace, condicionales y personalización por consultor
 node tools/servidor-local.js      # http://localhost:8765/
 node tools/revision-visual.js     # (con el servidor arrancado) recorre el formulario a 375 y 1440 px,
                                   # guarda capturas en docs/capturas/ y lista todas las peticiones de red
@@ -120,7 +120,7 @@ consultores/               Archivos .json de los consultores (los subes tú)
 <enlace>/                  Páginas generadas de cada consultor (no se editan a mano)
 .github/workflows/         Regeneración automática de las páginas de consultores
 assets/                    Logo original, logo procesado, iconos y og-image.png (vista previa al compartir)
-tests/logica.test.js       Tests (node --test tests/)
+tests/                     Tests (node --test tests/*.test.js)
 tools/                     Procesar logo, incrustar recursos, servidor local y revisión visual/red
 docs/decisiones.md         Decisiones tomadas
 docs/capturas/             Capturas a 375 px (m-*) y 1440 px (d-*) y texto de WhatsApp de ejemplo
