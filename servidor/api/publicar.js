@@ -46,7 +46,7 @@ module.exports = async function (req, res) {
   if (!cuerpo || typeof cuerpo !== 'object') return responder(res, 400, { error: 'Envío no válido.' });
   if (JSON.stringify(cuerpo).length > MAX_BYTES) return responder(res, 413, { error: 'El archivo es demasiado grande. Prueba con un logo más pequeño.' });
 
-  if (!igual(String(cuerpo.codigo || '').trim().toLowerCase(), process.env.CODIGO_EQUIPO.trim().toLowerCase())) {
+  if (!igual(String(cuerpo.codigo || '').normalize('NFC').trim().toLowerCase(), process.env.CODIGO_EQUIPO.normalize('NFC').trim().toLowerCase())) {
     await new Promise(function (ok) { setTimeout(ok, 1500); });
     return responder(res, 401, { error: 'El código de equipo no es correcto. Pídeselo a Nicol.' });
   }
