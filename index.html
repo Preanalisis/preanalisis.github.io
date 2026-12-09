@@ -393,7 +393,7 @@ var PA = (function (C) {
   function etiqueta(lista, v) { for (var i = 0; i < lista.length; i++) if (lista[i][0] === v) return lista[i][1]; return null; }
 
   var SI_NO = [['si', 'Sí'], ['no', 'No']];
-  var LABORAL = [['asalariado', 'Asalariado/a'], ['funcionario', 'Funcionario/a'], ['autonomo', 'Autónomo/a'], ['desempleado', 'En desempleo'], ['jubilado', 'Jubilado/a'], ['otro', 'Otra situación']];
+  var LABORAL = [['asalariado', 'Por cuenta ajena'], ['funcionario', 'Funcionario/a'], ['autonomo', 'Autónomo/a'], ['desempleado', 'En desempleo'], ['jubilado', 'Jubilado/a'], ['otro', 'Otra situación']];
   var PAGAS = [['12', '12'], ['14', '14'], ['15', '15 o más']];
   var VIVIENDA = [['hipoteca', 'En propiedad, con hipoteca'], ['propiedad', 'En propiedad, sin hipoteca'], ['alquiler', 'De alquiler'], ['familiar', 'Cedida o de familiares']];
   var DEUDAS = [['hip2', 'Hipoteca de otro inmueble'], ['personal', 'Préstamo personal'], ['coche', 'Préstamo o financiación del coche'], ['tarjetas', 'Tarjetas o compras aplazadas'], ['ninguna', 'Ninguna']];
@@ -456,6 +456,7 @@ var PA = (function (C) {
     campo({ k: 'cuotaHipoteca', t: 'money', label: 'Cuota de la hipoteca', exp: true, vis: conHipoteca }),
     campo({ k: 'gVivienda', t: 'money', label: 'Vivienda (alquiler o cuota de hipoteca)', exp: true, vis: function (A) { return !A.vivienda; } }),
     campo({ k: 'gSuministros', t: 'money', label: 'Suministros', hint: 'Luz, agua, gas, teléfono e internet.', exp: true }),
+    campo({ k: 'gComida', t: 'money', label: 'Comida', hint: 'Supermercado y compra de casa al mes (sin restaurantes).', exp: true }),
     campo({ k: 'gSeguros', t: 'money', label: 'Seguros', hint: 'Todas las primas al mes: hogar, coche, salud, vida…', exp: true }),
     campo({ k: 'gColegios', t: 'money', label: 'Colegios y actividades de los hijos', hint: 'Colegio, guardería, comedor, extraescolares…', exp: true, vis: function (A) { return nHijos(A) > 0; } }),
     campo({ k: 'gTransporte', t: 'money', label: 'Transporte', hint: 'Combustible, transporte público, parking… (sin cuotas de préstamos).', exp: true }),
@@ -464,7 +465,7 @@ var PA = (function (C) {
   ] });
 
   bloques.push({ id: 'ahorro-mes', titulo: 'Gastos variables y ahorro', intro: 'Una estimación vale: no hace falta ir al céntimo.', exp: true, campos: [
-    campo({ k: 'gVariables', t: 'money', label: 'Gastos variables al mes', hint: 'Comida, ocio, ropa, regalos, imprevistos…', exp: true }),
+    campo({ k: 'gVariables', t: 'money', label: 'Gastos variables al mes', hint: 'Ocio, restaurantes, ropa, regalos, imprevistos…', exp: true }),
     campo({ k: '_referencia', t: 'info', fn: 'referencia', exp: true }),
     campo({ k: 'ahorroMensual', t: 'money', label: '¿Cuánto ahorras de verdad al mes?', hint: 'Lo que realmente te sobra o apartas. Si no lo sabes, déjalo vacío y usaré el dato calculado.', pnd: true, exp: true }),
     campo({ k: 'ahorroDisponible', t: 'money', label: 'Dinero disponible ahora en cuentas y depósitos', hint: 'Lo que podrías usar ya si surgiera un imprevisto. Una cifra aproximada vale.', pnd: true, exp: true, soloExpres: true })
@@ -588,7 +589,7 @@ var PA = (function (C) {
 
     var primas = suma(E, SEGUROS.map(function (s) { return 'seg_' + s[0] + '_prima'; }));
     var seguros = num(E.gSeguros) !== null ? num(E.gSeguros) : primas;
-    var fijosClaves = ['gAlquiler', 'cuotaHipoteca', 'gVivienda', 'gSuministros', 'gColegios', 'gTransporte', 'gOtrosFijos'];
+    var fijosClaves = ['gAlquiler', 'cuotaHipoteca', 'gVivienda', 'gSuministros', 'gComida', 'gColegios', 'gTransporte', 'gOtrosFijos'];
     var fijos = suma(E, fijosClaves);
     if (seguros !== null) fijos = (fijos || 0) + seguros;
 
@@ -812,7 +813,7 @@ var PA = (function (C) {
 
     var sg = sec('Gastos/mes');
     if (c.fijos !== null) add(sg, '• Fijos: ' + eur(c.fijos), 1);
-    var det = [['gAlquiler', 'alquiler'], ['cuotaHipoteca', 'hipoteca'], ['gVivienda', 'vivienda'], ['gSuministros', 'suministros'], ['gSeguros', 'seguros'], ['gColegios', 'hijos'], ['gTransporte', 'transporte'], ['gOtrosFijos', 'otros']]
+    var det = [['gAlquiler', 'alquiler'], ['cuotaHipoteca', 'hipoteca'], ['gVivienda', 'vivienda'], ['gSuministros', 'suministros'], ['gComida', 'comida'], ['gSeguros', 'seguros'], ['gColegios', 'hijos'], ['gTransporte', 'transporte'], ['gOtrosFijos', 'otros']]
       .filter(function (d) { return num(E[d[0]]); }).map(function (d) { return d[1] + ' ' + formatearNumero(E[d[0]]); });
     if (det.length > 1) add(sg, '  (' + det.join(', ') + ')', 3);
     if (c.variables !== null) add(sg, '• Variables: ' + eur(c.variables), 1);
@@ -1011,7 +1012,7 @@ var PA = (function (C) {
   var DEMO = {
     edad: 41, pareja: 'si', edadPareja: 39, hogar: '4', hijos: '2', hijoEdad1: 9, hijoEdad2: 13, laboral: 'asalariado', laboralPareja: 'asalariado', vivienda: 'hipoteca',
     ingTitular: 2100, pagasTitular: '14', ingPareja: 1500, pagasPareja: '12', estabilidad: 'fijos',
-    cuotaHipoteca: 750, gSuministros: 180, gSeguros: 90, gColegios: 200, gTransporte: 250, gOtrosFijos: 130, gVariables: 900, ahorroMensual: 600,
+    cuotaHipoteca: 750, gSuministros: 180, gComida: 500, gSeguros: 90, gColegios: 200, gTransporte: 250, gOtrosFijos: 130, gVariables: 400, ahorroMensual: 600,
     savCuentas: 18000, savDepositos: 0, savFondos: 2500, savPlanes: 7000, savAcciones: 0, savOtros: 0,
     hipPendiente: 140000, hipTipo: 'variable', hipAnos: 22, deudas: ['coche'], d_coche_pend: 9000, d_coche_cuota: 250,
     valorVivienda: 240000, otrosInmuebles: 'no',

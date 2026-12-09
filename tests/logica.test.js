@@ -89,6 +89,15 @@ describe('Indicador: tasa de ahorro (≥20 % verde · 10-20 % ámbar · <10 % ro
   it('prorratea pagas extra: 2.100 € × 14 pagas = 2.450 €/mes', () => {
     assert.equal(PA.calculos({ laboral: 'asalariado', ingTitular: 2100, pagasTitular: '14' }).ingresos, 2450);
   });
+  it('la comida cuenta como gasto fijo y sale en el texto de WhatsApp', () => {
+    const c = PA.calculos({ ingTitular: 2000, gSuministros: 100, gComida: 400 });
+    assert.equal(c.fijos, 500);
+    assert.match(PA.textoResumen({ ingTitular: 2000, gSuministros: 100, gComida: 400 }, 'express', {}).completo, /comida 400/);
+  });
+  it('situación laboral: «Por cuenta ajena» y «Autónomo/a» en el texto', () => {
+    assert.match(PA.textoResumen({ ingTitular: 2000, laboral: 'asalariado' }, 'express', {}).completo, /Trabajo: Por cuenta ajena/);
+    assert.match(PA.textoResumen({ ingTitular: 2000, laboral: 'autonomo' }, 'express', {}).completo, /Trabajo: Autónomo\/a/);
+  });
   it('"prefiero no decirlo" en ingresos → sin datos', () => {
     assert.equal(ind({ ingTitular: 'pnd', ahorroMensual: 100 }, 'tasaAhorro').estado, 'na');
   });
