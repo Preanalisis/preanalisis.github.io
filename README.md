@@ -42,7 +42,9 @@ Si `asesor` no es válido, se usa tu número de `CONFIG` (o, si está vacío, Wh
 
 Cada consultor tiene su página, por ejemplo `https://preanalisis.github.io/ana-ruiz/`, con su logo, su color, su número y su propia vista previa en WhatsApp. Todas salen de tu `index.html`, así que cualquier mejora les llega a todos. Ejemplo: [`/ejemplo/`](https://preanalisis.github.io/ejemplo/).
 
-1. **El consultor** abre el configurador <https://preanalisis.github.io/configurador/>, rellena sus datos, sube su logo, revisa la vista previa y pulsa «Descargar mi archivo». Te envía el archivo `ana-ruiz.json`.
+1. **El consultor** abre el configurador <https://preanalisis.github.io/configurador/>, rellena sus datos, sube su logo, revisa la vista previa, escribe el **código de equipo** y pulsa «Publicar mi página». Su archivo se guarda solo en `consultores/` (servidor en Vercel, ver [`servidor/`](servidor/README.md)) y te llega un email de GitHub con un aviso (*issue*) «Nuevo consultor: …». Si no lo conoces, borra su `.json` y la página desaparece.
+   - El código de equipo se cambia en Vercel → proyecto `preanalisis-publicar` → Settings → Environment Variables → `CODIGO_EQUIPO`, y después *Redeploy*.
+   - Sin código, el consultor puede «Descargar su archivo» y enviártelo, como antes:
 2. **Tú** lo subes a la carpeta [`consultores/`](consultores/) del repositorio. Desde la web de GitHub: abre la carpeta `consultores` → *Add file* → *Upload files* → arrastra el `.json` → *Commit changes*.
 3. GitHub genera su página en uno o dos minutos (pestaña *Actions*, «Páginas de consultores»). Su enlace es `https://preanalisis.github.io/<nombre-del-archivo>/`.
 

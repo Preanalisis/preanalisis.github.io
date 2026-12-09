@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- El configurador solo lee la plantilla de esta misma web (connect-src 'self'): el logo y los datos
      se procesan en el navegador y no se envían a ningún sitio. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob: data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://preanalisis-publicar.vercel.app; frame-src 'self' blob: data:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light">
@@ -198,12 +198,19 @@ input[aria-invalid=true]{border-color:var(--err)}
       </section>
 
       <section class="card final" aria-labelledby="p5">
-        <div class="paso"><b>5</b><h2 id="p5">Descarga tu archivo</h2></div>
+        <div class="paso"><b>5</b><h2 id="p5">Publica tu página</h2></div>
         <div class="estado" id="estado" aria-live="polite"></div>
+        <div class="campo" style="margin-top:0">
+          <label for="codigo">Código de equipo</label>
+          <input type="text" id="codigo" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="código">
+          <small>Te lo da <span class="gestor">Nicol</span>. Sirve para que solo el equipo pueda publicar.</small>
+        </div>
         <div class="fila">
-          <button type="button" class="btn btn-primary" id="descargar" disabled>Descargar mi archivo</button>
+          <button type="button" class="btn btn-primary" id="publicar" disabled>Publicar mi página</button>
           <button type="button" class="btn btn-secondary" id="abrir-completa" disabled>Probar mi formulario</button>
         </div>
+        <div id="publicar-msg" aria-live="polite"></div>
+        <p style="margin:12px 0 0;font-size:15px;color:var(--muted)">¿No tienes código? <button type="button" class="enlace-sec" id="descargar" disabled style="background:none;border:0;padding:0;font:inherit;cursor:pointer">Descarga tu archivo</button> y envíaselo a <span class="gestor">Nicol</span>.</p>
         <div id="siguiente" class="oculto">
           <div class="aviso info" style="margin-top:16px">
             <strong>Último paso:</strong> envía el archivo <strong id="nombre-archivo">…</strong> a <span class="gestor">Nicol</span> (por WhatsApp o email). En cuanto lo suba, tu enlace será:
@@ -484,11 +491,11 @@ input[aria-invalid=true]{border-color:var(--err)}
       };
       var errores = P.validar(paquete);
       if (errores.length) { $('estado').innerHTML = '<p>Revisa esto:</p><ul>' + errores.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>'; }
-      else { E.paquete = paquete; $('estado').innerHTML = '<p class="okmsg">✓ Todo listo. Revisa la vista previa y descarga tu archivo.</p>'; }
+      else { E.paquete = paquete; $('estado').innerHTML = '<p class="okmsg">✓ Todo listo. Revisa la vista previa y publica tu página.</p>'; }
     } else {
       $('estado').innerHTML = '<p style="color:var(--muted)">Falta: ' + faltan.join(', ') + '.</p>';
     }
-    $('descargar').disabled = $('abrir-completa').disabled = !E.paquete;
+    $('descargar').disabled = $('abrir-completa').disabled = $('publicar').disabled = !E.paquete;
     $('og').src = E.paquete ? E.paquete.ogImagen : '';
     $('og').style.visibility = E.paquete ? 'visible' : 'hidden';
     vistaPrevia();
@@ -515,6 +522,26 @@ input[aria-invalid=true]{border-color:var(--err)}
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     $('nombre-archivo').textContent = nombre;
     $('siguiente').classList.remove('oculto');
+  });
+  var SERVIDOR = 'https://preanalisis-publicar.vercel.app/api/publicar';
+  $('publicar').addEventListener('click', function () {
+    if (!E.paquete) return;
+    var codigo = $('codigo').value.trim(), msg = $('publicar-msg'), btn = this;
+    if (!codigo) { msg.innerHTML = '<p class="err">Escribe el código de equipo.</p>'; $('codigo').focus(); return; }
+    btn.disabled = true; msg.innerHTML = '<p style="color:var(--muted)">Publicando…</p>';
+    fetch(SERVIDOR, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: codigo, paquete: E.paquete }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j.ok) throw new Error(x.j.error || 'No se ha podido publicar.');
+        var a = document.createElement('a'); a.href = a.textContent = x.j.enlace; a.target = '_blank'; a.rel = 'noopener';
+        msg.innerHTML = '<div class="aviso info" style="margin-top:16px"><strong>✓ ' + (x.j.nuevo ? '¡Publicado!' : '¡Actualizado!') + '</strong> En 1-2 minutos tu página estará en: <div class="url"></div><small>Si al abrirla aún no aparece, espera un poco y recarga.</small></div>';
+        msg.querySelector('.url').appendChild(a);
+      })
+      .catch(function (e) {
+        var t = e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'No hay conexión con el servidor. Inténtalo de nuevo o descarga tu archivo y envíaselo a ' + GESTOR + '.';
+        msg.innerHTML = '<p class="err"></p>'; msg.firstChild.textContent = t;
+      })
+      .then(function () { btn.disabled = !E.paquete; });
   });
   $('abrir-completa').addEventListener('click', function () {
     var html = htmlPersonalizado(); if (!html) return;

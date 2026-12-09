@@ -7,7 +7,7 @@
   var FORMATO = 'preanalisis-consultor/1';
   // Carpetas que ya existen en la web y no pueden usarse como enlace de un consultor
   var RESERVADOS = ['assets', 'docs', 'tests', 'tools', 'v1', 'v2', 'prueba-v2', 'configurador', 'consultores',
-    'index', 'github', 'node-modules', 'demo', 'admin', 'nicol'];
+    'index', 'github', 'node-modules', 'demo', 'admin', 'nicol', 'servidor'];
 
   // ---------- Color ----------
   function hexARgb(h) {

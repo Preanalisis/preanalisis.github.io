@@ -1,0 +1,1 @@
+{ "name": "preanalisis-publicar", "private": true, "engines": { "node": ">=20" } }
